@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación - La Fille Mal Gardée 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0b0b0b;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: #141414;
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15), 0 0 20px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            padding: 12px 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .slide-counter {
+            background: rgba(212, 175, 55, 0.15);
+            color: #d4af37;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .slide-content {
+            flex: 1;
+            padding: 35px 30px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .slide-content.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #f3e5ab;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #cccccc;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        .tag-badge {
+            display: inline-block;
+            background: #d4af37;
+            color: #000;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin: 0 auto 20px auto;
+            letter-spacing: 1px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .card {
+            background: #1f1f1f;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .card:hover {
+            border-color: #d4af37;
+            transform: translateY(-2px);
+        }
+        .card-title {
+            color: #d4af37;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-text {
+            color: #dddddd;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(20, 20, 20, 0.8) 100%);
+            border-left: 4px solid #d4af37;
+            padding: 18px;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+        }
+        .highlight-box p {
+            color: #f3e5ab;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        ul.custom-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+        ul.custom-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            color: #e0e0e0;
+        }
+        ul.custom-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-size: 1.1rem;
+        }
+        .price-badge {
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px dashed #d4af37;
+            padding: 15px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        .price-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Slide Final Quote */
+        .quote-title {
+            font-family: 'Playfair Display', 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .quote-body {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            color: #e0e0e0;
+            text-align: center;
+            line-height: 1.7;
+            max-width: 720px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .footer-nav {
+            background: #0d0d0d;
+            padding: 15px 25px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn {
+            background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
+            color: #000;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+            transform: scale(1.02);
+        }
+        .btn:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        .dots-container {
+            display: flex;
+            gap: 8px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #333;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .dot.active {
+            background: #d4af37;
+            box-shadow: 0 0 8px #d4af37;
+        }
+        @media (max-width: 600px) {
+            .container {
+                min-height: 540px;
+                border-radius: 12px;
+            }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.25rem; }
+            .subtitle { font-size: 0.95rem; }
+            .slide-content { padding: 20px 15px; }
+            .btn { padding: 8px 16px; font-size: 0.8rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .price-value { font-size: 1.4rem; }
+            .quote-title { font-size: 2rem; }
+            .quote-body { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="slide-counter" id="slideCounter">1 / 11</div>
+    </div>
+
+    <!-- Slide 1: Portada -->
+    <div class="slide-content active">
+        <div style="text-align: center; margin: auto 0;">
+            <div class="tag-badge">Proyecto de Fin de Año 2026</div>
+            <h1>LA FILLE MAL GARDÉE</h1>
+            <p class="subtitle">Reunión Informativa con Familias</p>
+            <div class="highlight-box" style="max-width: 550px; margin: 20px auto; text-align: center; border-left: none; border-top: 3px solid #d4af37;">
+                <p>Un proyecto artístico de gran excelencia, compromiso y crecimiento para nuestras alumnas y alumnos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Eventos Anuales -->
+    <div class="slide-content">
+        <h2>Nuestros Eventos Anuales 2026</h2>
+        <p class="subtitle">Cada año realizamos 2 experiencias artísticas inolvidables:</p>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-title">🌟 1. FUSIONARTE 2026</div>
+                <div class="card-text">Es el gran cierre anual institucional de nuestra escuela. Participan <strong>todas las modalidades y niveles</strong> compartiendo su aprendizaje del año.</div>
+            </div>
+            <div class="card">
+                <div class="card-title">🩰 2. LA OBRA INTEGRAL</div>
+                <div class="card-text">Puesta en escena completa de <em>"La Fille Mal Gardée"</em>. Un proyecto especial de producción donde se realiza una <strong>preselección de alumnos</strong>.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Criterios de Selección -->
+    <div class="slide-content">
+        <h2>Criterios para la Obra</h2>
+        <p class="subtitle">Para formar parte del elenco de la obra, valoramos de manera integral:</p>
+        <ul class="custom-list">
+            <li><strong>Compromiso constante:</strong> Asistencia y dedicación en cada clase y ensayo programado.</li>
+            <li><strong>Responsabilidad:</strong> Cumplimiento de las pautas de trabajo, horarios y elementos de danza.</li>
+            <li><strong>Desempeño técnico y actitudinal:</strong> Esfuerzo de superación demostrado durante todo este período.</li>
+        </ul>
+        <div class="highlight-box">
+            <p>💡 Buscar la excelencia en el escenario requiere la constancia y motivación de todos en cada ensayo.</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Dirección Artística -->
+    <div class="slide-content">
+        <h2>Dirección & Coreografía</h2>
+        <div class="card" style="margin-bottom: 15px; border-color: #d4af37;">
+            <div class="card-title" style="font-size: 1.3rem;">👨‍🏫 Maestro Victor Campillay</div>
+            <div class="card-text" style="font-size: 1rem; margin-top: 8px;">
+                Coreógrafo invitado de reconocida trayectoria que año a año lidera y jerarquiza nuestras producciones artísticas.
+            </div>
+        </div>
+        <ul class="custom-list">
+            <li><strong>Formación de Alto Nivel:</strong> Los alumnos viven la experiencia real de ser dirigidos por un maestro profesional.</li>
+            <li><strong>Ensayos Intensivos:</strong> Clases de montaje, técnica clásica y expresión escénica de valor inestimable.</li>
+        </ul>
+    </div>
+
+    <!-- Slide 5: Metodología Financiera -->
+    <div class="slide-content">
+        <h2>Metodología de Trabajo y Costo</h2>
+        <p class="subtitle">Producción autosustentable y plan de facilidades (Agosto - Diciembre 2026):</p>
+        <div class="price-badge">
+            <div style="color: #bbb; font-size: 0.9rem; margin-bottom: 4px;">Cuota Especial por Alumno</div>
+            <div class="price-value">$20.000 / MES</div>
+            <div style="color: #f3e5ab; font-size: 0.85rem; margin-top: 6px;">De Agosto a Diciembre (5 meses) | Plan flexible cancelable a diciembre</div>
+        </div>
+        <div class="card">
+            <div class="card-title">📌 ¿Qué incluye esta inversión?</div>
+            <div class="card-text">Cubre la totalidad de los honorarios del Maestro Victor Campillay, sus viáticos de traslado, hospedaje y clases/ensayos especiales.</div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Beneficios de las Entradas -->
+    <div class="slide-content">
+        <h2>¡Recuperá tu Inversión!</h2>
+        <div class="highlight-box" style="border-left-color: #27ae60; background: rgba(39, 174, 96, 0.15);">
+            <div style="color: #2ecc71; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px;">🎟️ 4 Entradas Incluidas sin Costo Extra</div>
+            <p style="color: #e0e0e0;">Con el pago de la participación se otorgan 4 entradas para la función de la obra.</p>
+        </div>
+        <ul class="custom-list">
+            <li><strong>Mecanismo de Recupero:</strong> Las familias pueden vender estas entradas a familiares, amigos o allegados.</li>
+            <li><strong>Impacto directo:</strong> Al vender las entradas, recuperan una parte muy significativa del dinero invertido.</li>
+            <li><strong>Resultado:</strong> ¡El costo neto real de participación resulta sumamente accesible e imperceptible!</li>
+        </ul>
+    </div>
+
+    <!-- Slide 7: Vestuario e Independencia -->
+    <div class="slide-content">
+        <h2>Vestuario de la Obra</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-title">🎭 Evento Independiente</div>
+                <div class="card-text">Aclaramos que la Obra es independiente de Fusionarte, por lo cual tiene su propia producción temática y técnica.</div>
+            </div>
+            <div class="card">
+                <div class="card-title">👗 Confección Especial</div>
+                <div class="card-text">Requiere vestuario específico acorde a los personajes de <em>"La Fille Mal Gardée"</em>. Se comprarán telas grupales para abaratar costos.</div>
+            </div>
+        </div>
+        <div class="highlight-box" style="margin-top: 15px;">
+            <p>Se entregarán las indicaciones exactas de telas y modistas para coordinar con tiempo y optimizar el presupuesto de cada familia.</p>
+        </div>
+    </div>
+
+    <!-- Slide 8: Recaudación y Fondos -->
+    <div class="slide-content">
+        <h2>Autogestión para Vestuarios</h2>
+        <p class="subtitle">Apoyo institucional a las iniciativas de los padres:</p>
+        <ul class="custom-list">
+            <li><strong>Organización Independiente:</strong> Apoyamos total y libremente cualquier actividad que los papás deseen organizar para recaudar fondos (ej: rifas, ventas de platos, bingos).</li>
+            <li><strong>Autogestión de Familias:</strong> La escuela brinda el espacio y difusión, dejando la organización logística a cargo del grupo de padres organizados.</li>
+            <li><strong>Destino:</strong> Todo lo recaudado por el grupo se destina directamente a cubrir los costos de los vestuarios de sus hijos.</li>
+        </ul>
+    </div>
+
+    <!-- Slide 9: Auspicios y Patrocinios -->
+    <div class="slide-content">
+        <h2>Búsqueda de Auspiciantes</h2>
+        <div class="card" style="border-color: #d4af37; margin-bottom: 15px;">
+            <div class="card-title">💼 Patrocinadores para el Show</div>
+            <div class="card-text" style="line-height: 1.6;">
+                Ofrecemos la posibilidad de sumar comercios, empresas o marcas patrocinadoras del evento. Esta es una herramienta excelente que implementamos cada año para que las familias amortigüen o eliminen sus gastos de producción.
+            </div>
+        </div>
+        <div class="highlight-box">
+            <p>ℹ️ Próximamente les brindaremos una reunión técnica con todos los detalles y la modalidad formal para presentar carpetas de auspicio.</p>
+        </div>
+    </div>
+
+    <!-- Slide 10: Pasos a seguir / Confirmación de participación -->
+    <div class="slide-content">
+        <h2>Confirmación de Participación</h2>
+        <p class="subtitle">Próximo paso importante para dar inicio a la producción:</p>
+        <div class="card" style="border-color: #d4af37; padding: 22px; text-align: center; margin-bottom: 20px;">
+            <div style="font-size: 2.2rem; margin-bottom: 10px;">📲</div>
+            <div class="card-title" style="justify-content: center; font-size: 1.2rem; margin-bottom: 10px;">Envío de Link de Confirmación</div>
+            <div class="card-text" style="font-size: 1.05rem; line-height: 1.6;">
+                Les estaremos enviando un <strong>link por el grupo</strong> para que confirmen la participación de sus hijos.
+            </div>
+        </div>
+        <div class="highlight-box" style="text-align: center;">
+            <p><strong>🗓️ Inicio de Ensayos:</strong> Una vez confirmados los alumnos, coordinaremos inmediatamente los días y horarios para dar comienzo a los ensayos oficiales.</p>
+        </div>
+    </div>
+
+    <!-- Slide 11: Frase Final Inspiradora -->
+    <div class="slide-content">
+        <div style="text-align: center; margin: auto 0;">
+            <h1 class="quote-title">Mucho más que bailar</h1>
+            <p class="quote-body">
+                Participar en esta obra les brinda a los chicos disciplina, confianza y un recuerdo que guardarán para siempre. No es un gasto, es una inversión en su formación humana y artística.
+            </p>
+            <div style="margin-top: 35px; color: #d4af37; font-family: 'Cinzel', serif; font-size: 0.95rem; letter-spacing: 2px;">
+                ¡MUCHAS GRACIAS POR SU APOYO CONTINUO!
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <div class="footer-nav">
+        <button class="btn" id="prevBtn" onclick="changeSlide(-1)" disabled>❮ Anterior</button>
+        <div class="dots-container" id="dotsContainer"></div>
+        <button class="btn" id="nextBtn" onclick="changeSlide(1)">Siguiente ❯</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide-content');
+    const totalSlides = slides.length;
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dotsContainer');
+
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+    }
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateUI() {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+        });
+
+        slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        prevBtn.disabled = currentSlide === 0;
+        
+        if (currentSlide === totalSlides - 1) {
+            nextBtn.textContent = 'Finalizar ✦';
+        } else {
+            nextBtn.textContent = 'Siguiente ❯';
+        }
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        if (currentSlide < 0) currentSlide = 0;
+        if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+        updateUI();
+    }
+
+    function goToSlide(index) {
+        currentSlide = index;
+        updateUI();
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'Space') {
+            changeSlide(1);
+        } else if (e.key === 'ArrowLeft') {
+            changeSlide(-1);
+        }
+    });
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    });
+
+    function handleSwipe() {
+        if (touchEndX < touchStartX - 40) {
+            changeSlide(1);
+        }
+        if (touchEndX > touchStartX + 40) {
+            changeSlide(-1);
+        }
+    }
+</script>
+
+</body>
+</html>
